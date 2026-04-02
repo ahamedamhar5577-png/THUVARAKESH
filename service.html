@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Pet Services - Happy Paws Pet Shop</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Fredoka+One&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- Base Styles (Consistent with Pets Page) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fbfd;
+        }
+
+        /* --- Navigation Menu --- */
+        nav {
+            background-color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff6b6b;
+        }
+
+        /* --- Services Header --- */
+        .services-header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #4ecdc4 0%, #45b7af 100%);
+            color: white;
+        }
+
+        .services-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .services-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* --- Services Content --- */
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 60px; /* Overlap header slightly */
+            padding: 0 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- Service Card Styling --- */
+        .service-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: #4ecdc4;
+            box-shadow: 0 20px 40px rgba(78, 205, 196, 0.15);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background-color: #f0fdfc;
+            color: #4ecdc4;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: background 0.3s;
+        }
+
+        .service-card:hover .icon-box {
+            background-color: #4ecdc4;
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #636e72;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-inquire {
+            text-decoration: none;
+            color: #4ecdc4;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border: 2px solid #4ecdc4;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-inquire:hover {
+            background-color: #4ecdc4;
+            color: #fff;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: #ccc;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #4ecdc4;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .services-header h1 { font-size: 2.5rem; }
+            .container { margin-top: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation -->
+    <nav>
+        <a href="index.html" class="logo">Happy Paws</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pets.html">Our Pets</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Title Section -->
+    <header class="services-header">
+        <h1>Our Pet Services</h1>
+        <p>Expert care tailored to your pet's needs. We offer premium services to ensure your furry friends are happy, healthy, and looking their best.</p>
+    </header>
+
+    <!-- Services Grid -->
+    <main class="container">
+        <div class="services-grid">
+            
+            <!-- Pet Grooming -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="scissors" size="40"></i>
+                </div>
+                <h3>Pet Grooming</h3>
+                <p>From warm bubbly baths to stylish haircuts, our professional groomers will make your pet feel pampered and fresh.</p>
+                <a href="#" class="btn-inquire">Book a Session</a>
+            </div>
+
+            <!-- Pet Training -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="award" size="40"></i>
+                </div>
+                <h3>Pet Training</h3>
+                <p>Positive reinforcement classes for puppies and adults. Learn basic commands or advanced tricks with our experts.</p>
+                <a href="#" class="btn-inquire">View Classes</a>
+            </div>
+
+            <!-- Veterinary Checkups -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="stethoscope" size="40"></i>
+                </div>
+                <h3>Vet Checkups</h3>
+                <p>Regular health assessments, vaccinations, and expert medical advice to keep your pets healthy and active.</p>
+                <a href="#" class="btn-inquire">Schedule Visit</a>
+            </div>
+
+            <!-- Pet Boarding -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="home" size="40"></i>
+                </div>
+                <h3>Pet Boarding</h3>
+                <p>A home away from home. Safe, clean, and comfortable lodging for when you are away on vacation or business.</p>
+                <a href="#" class="btn-inquire">Reserve a Spot</a>
+            </div>
+
+            <!-- Pet Accessories -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="shopping-bag" size="40"></i>
+                </div>
+                <h3>Pet Accessories</h3>
+                <p>Browse our curated collection of premium collars, toys, beds, and nutritious treats your pets will adore.</p>
+                <a href="#" class="btn-inquire">Shop Now</a>
+            </div>
+
+            <!-- Custom Consultations -->
+            <div class="service-card">
+                <div class="icon-box">
+                    <i data-lucide="heart" size="40"></i>
+                </div>
+                <h3>Pet Wellness</h3>
+                <p>Specialized diet plans and wellness consultations to ensure your older pets enjoy their golden years comfortably.</p>
+                <a href="#" class="btn-inquire">Learn More</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <span class="footer-logo">Happy Paws Pet Shop</span>
+        <div class="social-links">
+            <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Twitter</a>
+        </div>
+        <p>&copy; 2024 Happy Paws Pet Shop. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Professional Care for Every Companion.</p>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

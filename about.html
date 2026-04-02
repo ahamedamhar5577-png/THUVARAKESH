@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Happy Paws Pet Shop</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES (Same as index.html for consistency) --- */
+        :root {
+            --primary-color: #ff8a5c;
+            --secondary-color: #4db6ac;
+            --dark-text: #2d3436;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--dark-text); background-color: var(--white); }
+        h1, h2, h3, .logo { font-family: 'Quicksand', sans-serif; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER & NAVIGATION (Reused) --- */
+        header { background-color: var(--white); padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+        .logo span { color: var(--secondary-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--dark-text); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links a.active { color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+
+        /* --- PAGE TITLE SECTION --- */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: var(--white);
+        }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+
+        /* --- OUR STORY SECTION --- */
+        .story-section { padding: 80px 0; }
+        .flex-row { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .flex-col { flex: 1; min-width: 300px; }
+        .story-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
+        .section-subtitle { color: var(--secondary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+        .story-section h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--dark-text); }
+        .story-section p { margin-bottom: 15px; color: #636e72; }
+
+        /* --- MISSION & WHY CHOOSE US (GRID) --- */
+        .mission-bg { background-color: var(--light-bg); padding: 80px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .info-card { background: var(--white); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .info-card h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 1.5rem; }
+        .info-card p { font-size: 0.95rem; color: #636e72; }
+
+        /* --- TEAM / LOVE FOR ANIMALS --- */
+        .love-section { padding: 80px 0; text-align: center; }
+        .team-gallery { display: flex; gap: 20px; margin-top: 40px; overflow-x: auto; padding-bottom: 20px; }
+        .team-img { flex: 0 0 300px; height: 350px; border-radius: 15px; object-fit: cover; box-shadow: var(--shadow); }
+
+        /* --- FOOTER (Reused) --- */
+        footer { background-color: #2d3436; color: #dfe6e9; padding: 50px 0 20px 0; text-align: center; margin-top: 50px; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
+        .footer-links a { color: #b2bec3; }
+        .footer-links a:hover { color: var(--white); }
+        .copyright { border-top: 1px solid #444; padding-top: 20px; font-size: 0.8rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.5rem; }
+            .flex-row { flex-direction: column-reverse; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Happy<span>Paws</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="pets.html">Pets</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Passionate about pets since 2010</p>
+        </div>
+    </section>
+
+    <!-- Detailed Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="flex-row">
+                <div class="flex-col story-image">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=600" alt="Pet Shop Team">
+                </div>
+                <div class="flex-col">
+                    <span class="section-subtitle">How it all began</span>
+                    <h2>A Small Shop with a Big Heart</h2>
+                    <p>Happy Paws Pet Shop started in a small garage in the suburbs. Our founder, Sarah Jenkins, believed that every pet deserves high-quality nutrition and a family that understands their unique personality.</p>
+                    <p>Over the last decade, we have grown into a full-service community hub for pet owners, but our core values remain the same: kindness, transparency, and health.</p>
+                    <p>Whether you're looking for your first puppy or professional grooming for your senior cat, we treat your pets like they are our own.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Why Choose Us Grid -->
+    <section class="mission-bg">
+        <div class="container">
+            <div class="grid-3">
+                <!-- Our Mission -->
+                <div class="info-card">
+                    <h3>Our Mission</h3>
+                    <p>To improve the lives of pets and their owners by providing ethical adoption services, premium supplies, and expert education.</p>
+                </div>
+                <!-- Why Choose Us -->
+                <div class="info-card">
+                    <h3>Why Choose Us</h3>
+                    <p>We work exclusively with ethical breeders and shelters. Every pet in our care undergoes regular health checks by certified veterinarians.</p>
+                </div>
+                <!-- Quality Guarantee -->
+                <div class="info-card">
+                    <h3>Quality Care</h3>
+                    <p>Our team is trained in animal behavior and nutrition to ensure you get the best advice for your specific pet's needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love for Animals / Team Gallery -->
+    <section class="love-section">
+        <div class="container">
+            <span class="section-subtitle">Our Passion</span>
+            <h2>Our Love for Animals</h2>
+            <p>At Happy Paws, we don't just sell supplies; we celebrate the bond between humans and animals. Every member of our staff is a certified pet owner and enthusiast!</p>
+            
+            <div class="team-gallery">
+                <img src="https://images.unsplash.com/photo-1544161515-4ad6ce6db874?auto=format&fit=crop&q=80&w=400" alt="Team member with dog" class="team-img">
+                <img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&q=80&w=400" alt="Shop Interior" class="team-img">
+                <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&q=80&w=400" alt="Happy customer" class="team-img">
+                <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&q=80&w=400" alt="Team grooming" class="team-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html" class="logo" style="color: var(--white);">Happy<span>Paws</span></a>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="pets.html">Pets</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Happy Paws Pet Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

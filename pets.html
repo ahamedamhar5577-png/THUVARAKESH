@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Lovely Pets - Happy Paws Pet Shop</title>
+    <!-- Google Fonts for professional typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fbfd;
+        }
+
+        /* --- Navigation Menu --- */
+        nav {
+            background-color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff6b6b;
+        }
+
+        /* --- Hero/Header Section --- */
+        .page-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+        }
+
+        .page-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Pet Grid Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Pet Card Styling --- */
+        .pet-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .pet-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pet-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .pet-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .pet-category {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #ff6b6b;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .pet-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #2d3436;
+        }
+
+        .pet-info p {
+            font-size: 0.95rem;
+            color: #636e72;
+            margin-bottom: 20px;
+        }
+
+        .btn-adopt {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #ff6b6b;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-adopt:hover {
+            background-color: #ee5253;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="index.html" class="logo">Happy Paws</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pets.html" class="active">Our Pets</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Heading -->
+    <header class="page-header">
+        <h1>Our Lovely Pets</h1>
+        <p>Meet our current residents who are looking for a warm home and a loving family. Every pet here is vet-checked and ready for adoption!</p>
+    </header>
+
+    <!-- Pets Grid -->
+    <div class="container">
+        <div class="pet-grid">
+            
+            <!-- Dog Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/dog.jpg" alt="Golden Retriever" onerror="this.src='https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Dog</span>
+                    <h3>Bailey</h3>
+                    <p>A friendly Golden Retriever who loves to play fetch and is great with children of all ages.</p>
+                    <a href="#" class="btn-adopt">Meet Bailey</a>
+                </div>
+            </div>
+
+            <!-- Cat Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/cat.jpg" alt="Siamese Cat" onerror="this.src='https://images.unsplash.com/photo-1513245538231-15434197ef3b?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Cat</span>
+                    <h3>Luna</h3>
+                    <p>Gentle and calm, Luna is a Siamese mix who enjoys sunlit naps and quiet cuddles.</p>
+                    <a href="#" class="btn-adopt">Meet Luna</a>
+                </div>
+            </div>
+
+            <!-- Rabbit Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/rabbit.jpg" alt="Fluffy Rabbit" onerror="this.src='https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Rabbit</span>
+                    <h3>Thumper</h3>
+                    <p>This Holland Lop is full of energy! He loves fresh greens and exploring his surroundings.</p>
+                    <a href="#" class="btn-adopt">Meet Thumper</a>
+                </div>
+            </div>
+
+            <!-- Parrot Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/parrot.jpg" alt="Macaw Parrot" onerror="this.src='https://images.unsplash.com/photo-1552728089-57bdde30eba3?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Parrot</span>
+                    <h3>Rio</h3>
+                    <p>A vibrant Blue-and-Gold Macaw. Rio is very social and has already learned several fun phrases!</p>
+                    <a href="#" class="btn-adopt">Meet Rio</a>
+                </div>
+            </div>
+
+            <!-- Hamster Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/hamster.jpg" alt="Syrian Hamster" onerror="this.src='https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Hamster</span>
+                    <h3>Pip</h3>
+                    <p>Pip is a tiny Syrian hamster who loves his wheel. He is very active at night and very cute all day.</p>
+                    <a href="#" class="btn-adopt">Meet Pip</a>
+                </div>
+            </div>
+
+            <!-- Fish Card -->
+            <div class="pet-card">
+                <div class="pet-image-container">
+                    <img src="images/fish.jpg" alt="Betta Fish" onerror="this.src='https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&q=80&w=600'">
+                </div>
+                <div class="pet-info">
+                    <span class="pet-category">Fish</span>
+                    <h3>Finnegan</h3>
+                    <p>A stunning Halfmoon Betta with deep blue scales. He comes with a starter aquarium setup.</p>
+                    <a href="#" class="btn-adopt">Meet Finnegan</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <span class="footer-logo">Happy Paws Pet Shop</span>
+        <p>&copy; 2024 Happy Paws Pet Shop. Making tails wag and hearts full.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">123 Pet Lane, Animal City, PC 45678</p>
+    </footer>
+
+</body>
+</html>
